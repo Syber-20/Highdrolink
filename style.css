@@ -102,25 +102,74 @@ nav {
 }
 nav.scrolled { box-shadow: 0 2px 24px rgba(0,0,0,.25); }
 
+/* ─── NAV LOGO ───────────────────────────────────── */
 .nav-logo {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 20px;
   color: var(--white);
   text-decoration: none;
   display: flex;
   align-items: center;
   gap: 10px;
+  flex-shrink: 0;
+  min-width: 0;
 }
 
-/* Logo image — constrained so it never overflows the navbar */
+/* Logo image — hard-capped so it never overflows the 68px navbar */
 .nav-logo-img {
-  height: 32px;
-  width: 32px;
+  height: 40px;
+  width:  40px;
   object-fit: contain;
-  border-radius: 4px;
   display: block;
   flex-shrink: 0;
+  border-radius: 6px;
+  background: white;   /* makes transparent PNG pop on dark nav */
+  padding: 3px;
+}
+
+/* Wordmark: "Highdro" white, "Link" aqua */
+.nav-logo-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 19px;
+  color: var(--white);
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
+.nav-logo-name em {
+  font-style: normal;
+  color: var(--aqua);
+}
+
+/* ─── HERO BRAND LOCKUP ──────────────────────────── */
+/* Large logo + name displayed prominently in the hero */
+.hero-brand {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 32px;
+}
+.hero-brand-img {
+  width:  88px;
+  height: 88px;
+  object-fit: contain;
+  background: rgba(255,255,255,.07);
+  border-radius: 20px;
+  padding: 8px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 20px rgba(0,180,216,.5));
+}
+.hero-brand-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(26px, 3.2vw, 44px);
+  color: var(--white);
+  letter-spacing: -.02em;
+  line-height: 1;
+}
+.hero-brand-name em {
+  font-style: normal;
+  color: var(--aqua);
 }
 
 .nav-links {
@@ -925,13 +974,10 @@ footer { background: #060F1A; padding: 40px 0; }
 }
 .fade-up.visible { opacity: 1; transform: translateY(0); }
 
-/* ═══════════════════════════════════════════════════
-   RESPONSIVE  —  tablet (≤900px)  →  mobile (≤600px)
-                  →  small (≤400px)
-   ═══════════════════════════════════════════════════ */
 
-/* ─── MOBILE NAV DRAWER ──────────────────────────── */
-/* The drawer slides down from the nav bar           */
+/* ═══════════════════════════════════════════════════════════════
+   MOBILE NAV DRAWER  —  shared across all mobile breakpoints
+   ═══════════════════════════════════════════════════════════════ */
 .nav-drawer {
   position: fixed;
   top: 68px; left: 0; right: 0;
@@ -963,7 +1009,7 @@ footer { background: #060F1A; padding: 40px 0; }
   transition: color .2s;
 }
 .nav-drawer a:last-child { border-bottom: none; }
-.nav-drawer a:hover { color: var(--aqua); }
+.nav-drawer a:hover      { color: var(--aqua); }
 .nav-drawer .drawer-cta {
   margin-top: 16px;
   background: var(--aqua);
@@ -978,174 +1024,354 @@ footer { background: #060F1A; padding: 40px 0; }
   border-bottom: none;
 }
 
-/* Hamburger animation when open */
-.hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg);  }
-.hamburger.active span:nth-child(2) { opacity: 0; transform: scaleX(0);          }
+/* Hamburger → ✕ animation */
+.hamburger.active span:nth-child(1) { transform: translateY(7px)  rotate(45deg);  }
+.hamburger.active span:nth-child(2) { opacity: 0; transform: scaleX(0);           }
 .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-/* ─── TABLET  (≤900px) ───────────────────────────── */
-@media (max-width: 900px) {
+/* ═══════════════════════════════════════════════════════════════
+   ##Device = Desktops
+   ##Screen = 1281px and above
+   ═══════════════════════════════════════════════════════════════ */
+@media (min-width: 1281px) {
+  .container         { max-width: 1200px; }
+  .hero-content      { max-width: 1200px; gap: 80px; }
+  .hero-text h1      { font-size: 76px; }
+  .hero-brand-img    { width: 96px; height: 96px; }
+  .hero-brand-name   { font-size: 46px; }
+  .steps-grid        { gap: 40px; }
+  .roles-grid        { gap: 32px; }
+  .fin-grid          { gap: 28px; }
+  .reg-grid          { gap: 28px; }
+}
 
-  /* Nav */
-  nav           { padding: 0 20px; }
-  .nav-links    { display: none; }           /* replaced by drawer  */
-  .nav-cta      { display: none; }           /* shown inside drawer */
-  .hamburger    { display: flex; }
+/* ═══════════════════════════════════════════════════════════════
+   ##Device = Laptops, Desktops
+   ##Screen = 1025px to 1280px
+   ═══════════════════════════════════════════════════════════════ */
+@media (min-width: 1025px) and (max-width: 1280px) {
+  .container         { max-width: 960px; padding: 0 32px; }
+  .hero-content      { max-width: 960px; gap: 48px; }
+  .hero-text h1      { font-size: clamp(44px, 4.5vw, 64px); }
+  .hero-brand-img    { width: 76px; height: 76px; }
+  .hero-brand-name   { font-size: 36px; }
 
-  /* Sections */
-  .section      { padding: 80px 0; }
+  nav                { padding: 0 32px; }
+  .nav-links         { gap: 20px; }
+  .nav-links a       { font-size: 13px; }
+  .nav-logo-img      { height: 36px; width: 36px; }
+  .nav-logo-name     { font-size: 17px; }
+
+  .steps-grid        { gap: 20px; }
+  .step-card         { padding: 28px 20px; }
+  .roles-grid        { gap: 16px; }
+  .role-card         { padding: 32px 24px; }
+  .fin-grid          { gap: 14px; }
+  .fin-card          { padding: 22px 16px; }
+  .fin-card .amount  { font-size: 24px; }
+  .reg-grid          { gap: 16px; }
+  .team-grid         { gap: 16px; }
+  .phone-frame       { width: 250px; }
+  .phone-screen      { height: 500px; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ##Device = Tablets, iPads (portrait)
+   ##Screen = 768px to 1024px
+   ═══════════════════════════════════════════════════════════════ */
+@media (min-width: 768px) and (max-width: 1024px) {
+  nav                { padding: 0 24px; }
+  .nav-links         { display: none; }
+  .nav-cta           { display: none; }
+  .hamburger         { display: flex; }
+  .nav-logo-img      { height: 36px; width: 36px; }
+
+  .section           { padding: 80px 0; }
+  .container         { padding: 0 28px; }
+
+  /* Hero — centred single column */
+  .hero-content {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 56px 28px 72px;
+    text-align: center;
+  }
+  .hero-visual               { display: none; }
+  .hero-brand                { justify-content: center; }
+  .hero-brand-img            { width: 72px; height: 72px; }
+  .hero-brand-name           { font-size: 32px; }
+  .hero-text .eyebrow        { justify-content: center; }
+  .hero-text p               { margin-left: auto; margin-right: auto; font-size: 17px; }
+  .hero-text h1              { font-size: clamp(40px, 6vw, 60px); }
+  .hero-actions              { justify-content: center; }
+  .hero-stats                { justify-content: center; gap: 32px; flex-wrap: wrap; margin-top: 40px; padding-top: 32px; }
+  .hero-stat                 { text-align: center; }
+
+  /* Steps 2-col */
+  .steps-grid                { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .step-connector            { display: none; }
+
+  /* USSD stacks */
+  .ussd-two-col              { grid-template-columns: 1fr !important; gap: 40px !important; }
+  .ussd-demo                 { max-width: 100%; }
+
+  .roles-grid                { grid-template-columns: 1fr; gap: 20px; }
+  .fin-grid                  { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .reg-grid                  { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .team-grid                 { grid-template-columns: 1fr 1fr; gap: 20px; }
+
+  .compare-table-wrap        { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .compare-table             { min-width: 640px; }
+
+  .footer-inner              { flex-direction: column; align-items: center; text-align: center; }
+  .footer-links              { flex-wrap: wrap; justify-content: center; }
+
+  .modal                     { padding: 40px 28px; max-width: 520px; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ##Device = Tablets, iPads (landscape)
+   ##Screen = 768px to 1024px landscape
+   ═══════════════════════════════════════════════════════════════ */
+@media (min-width: 768px) and (max-width: 1024px) and (orientation: landscape) {
+  nav                        { padding: 0 24px; }
+  .nav-links                 { display: none; }
+  .nav-cta                   { display: flex; }
+  .hamburger                 { display: flex; }
+
+  .section                   { padding: 72px 0; }
+
+  /* Hero — restore 2-col in landscape */
+  .hero-content {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    padding: 48px 28px 56px;
+    text-align: left;
+  }
+  .hero-visual               { display: flex; }
+  .hero-brand                { justify-content: flex-start; }
+  .hero-brand-img            { width: 64px; height: 64px; }
+  .hero-brand-name           { font-size: 28px; }
+  .hero-text .eyebrow        { justify-content: flex-start; }
+  .hero-text p               { margin-left: 0; margin-right: 0; }
+  .hero-actions              { justify-content: flex-start; }
+  .hero-stats                { justify-content: flex-start; flex-wrap: nowrap; }
+  .hero-stat                 { text-align: left; }
+
+  .phone-frame               { width: 220px; }
+  .phone-screen              { height: 440px; }
+
+  /* Restore grids */
+  .steps-grid                { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .step-connector            { display: block; }
+  .step-card                 { padding: 24px 18px; }
+  .ussd-two-col              { grid-template-columns: 1fr 1fr !important; gap: 40px !important; }
+  .roles-grid                { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .role-card                 { padding: 28px 20px; }
+  .fin-grid                  { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .fin-card .amount          { font-size: 22px; }
+  .reg-grid                  { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .team-grid                 { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ##Device = Low Resolution Tablets, Mobiles (Landscape)
+   ##Screen = 481px to 767px
+   ═══════════════════════════════════════════════════════════════ */
+@media (min-width: 481px) and (max-width: 767px) {
+  nav                        { padding: 0 20px; }
+  .nav-links                 { display: none; }
+  .nav-cta                   { display: none; }
+  .hamburger                 { display: flex; }
+  .nav-logo-img              { height: 32px; width: 32px; }
+  .nav-logo-name             { font-size: 16px; }
+
+  .section                   { padding: 64px 0; }
+  .container                 { padding: 0 20px; }
+
+  h2.section-title           { font-size: clamp(26px, 5vw, 36px); }
+  p.section-sub              { font-size: 15px; margin-bottom: 36px; }
 
   /* Hero */
   .hero-content {
     grid-template-columns: 1fr;
     gap: 0;
-    padding: 48px 24px 64px;
+    padding: 48px 20px 60px;
     text-align: center;
   }
-  .hero-visual  { display: none; }           /* phone mockup hidden on tablet */
+  .hero-visual               { display: none; }
+  .hero-brand                { justify-content: center; }
+  .hero-brand-img            { width: 64px; height: 64px; }
+  .hero-brand-name           { font-size: 26px; }
+  .hero-text .eyebrow        { justify-content: center; font-size: 11px; }
+  .hero-text h1              { font-size: clamp(32px, 7vw, 48px); }
+  .hero-text p               { font-size: 16px; margin-left: auto; margin-right: auto; }
+  .hero-actions              { justify-content: center; gap: 12px; }
+  .hero-stats                { justify-content: center; flex-wrap: wrap; gap: 20px; margin-top: 36px; padding-top: 28px; }
+  .hero-stat                 { text-align: center; }
+  .hero-stat .num            { font-size: 28px; }
 
-  .hero-text .eyebrow {
-    justify-content: center;
-  }
-  .hero-text p  { margin-left: auto; margin-right: auto; }
-  .hero-actions { justify-content: center; }
+  /* Steps 2-col */
+  .steps-grid                { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .step-connector            { display: none; }
+  .step-card                 { padding: 24px 18px; }
+  .step-number               { font-size: 48px; }
 
-  .hero-stats {
-    justify-content: center;
-    gap: 24px;
-    flex-wrap: wrap;
-    margin-top: 40px;
-    padding-top: 32px;
-  }
-  .hero-stat    { text-align: center; }
+  /* USSD stacks */
+  .ussd-two-col              { grid-template-columns: 1fr !important; gap: 32px !important; }
+  .ussd-demo                 { max-width: 100%; }
 
-  /* Steps */
-  .steps-grid   { grid-template-columns: 1fr 1fr; gap: 20px; }
-  .step-connector { display: none; }
+  .roles-grid                { grid-template-columns: 1fr; gap: 16px; }
+  .role-card                 { padding: 32px 24px; }
+  .fin-grid                  { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .fin-card                  { padding: 20px 16px; }
+  .fin-card .amount          { font-size: 22px; }
+  .bar-row                   { gap: 10px; }
+  .bar-label                 { width: 60px; font-size: 12px; }
+  .bar-value                 { width: 80px; font-size: 12px; }
+  .reg-grid                  { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .reg-card                  { padding: 20px 18px; }
+  .team-grid                 { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .team-avatar               { width: 68px; height: 68px; font-size: 24px; }
 
-  /* USSD two-col collapses */
-  .ussd-demo    { max-width: 100%; }
+  .compare-table-wrap        { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .compare-table             { min-width: 520px; font-size: 12px; }
+  .compare-table td,
+  .compare-table th          { padding: 10px 12px; }
 
-  /* Roles */
-  .roles-grid   { grid-template-columns: 1fr; gap: 20px; }
+  #cta                       { padding: 80px 0; }
+  #cta h2                    { font-size: clamp(26px, 6vw, 38px); }
+  #cta p                     { font-size: 15px; }
+  .cta-actions               { gap: 12px; }
 
-  /* Financials */
-  .fin-grid     { grid-template-columns: repeat(2, 1fr); }
+  .footer-inner              { flex-direction: column; align-items: center; text-align: center; gap: 12px; }
+  .footer-links              { flex-wrap: wrap; justify-content: center; gap: 16px; }
+  .footer-copy               { font-size: 12px; }
 
-  /* Regulatory */
-  .reg-grid     { grid-template-columns: 1fr 1fr; }
-
-  /* Team */
-  .team-grid    { grid-template-columns: 1fr 1fr; gap: 20px; }
-
-  /* Advisory band */
-  .advisory-band { flex-direction: column; gap: 16px; }
-
-  /* Compare table — allow horizontal scroll */
-  .compare-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .compare-table      { min-width: 600px; }
-
-  /* Footer */
-  .footer-inner { flex-direction: column; align-items: center; text-align: center; }
-  .footer-links { flex-wrap: wrap; justify-content: center; }
-
-  /* Modal */
-  .modal { padding: 36px 24px; }
+  /* Modal as bottom sheet */
+  .modal-overlay             { align-items: flex-end; }
+  .modal                     { padding: 32px 20px 28px; border-radius: 24px 24px 0 0; width: 100%; max-width: 100%; }
+  .modal h3                  { font-size: 20px; }
+  .modal-submit              { font-size: 14px; padding: 14px; }
 }
 
-/* ─── MOBILE  (≤600px) ───────────────────────────── */
-@media (max-width: 600px) {
+/* ═══════════════════════════════════════════════════════════════
+   ##Device = Most Smartphones (Portrait)
+   ##Screen = 320px to 480px
+   ═══════════════════════════════════════════════════════════════ */
+@media (min-width: 320px) and (max-width: 480px) {
+  /* Nav */
+  nav                        { padding: 0 14px; height: 60px; }
+  .nav-drawer                { top: 60px; }
+  .nav-links                 { display: none; }
+  .nav-cta                   { display: none; }
+  .hamburger                 { display: flex; }
+  .nav-logo-img              { height: 30px; width: 30px; padding: 2px; }
+  .nav-logo-name             { font-size: 15px; }
 
-  /* Global */
-  .section { padding: 64px 0; }
-  .container { padding: 0 18px; }
+  .section                   { padding: 52px 0; }
+  .container                 { padding: 0 16px; }
 
-  /* Typography scale-down */
-  h2.section-title { font-size: clamp(26px, 7vw, 36px); }
-  p.section-sub    { font-size: 15px; margin-bottom: 40px; }
+  h2.section-title           { font-size: clamp(22px, 7.5vw, 30px); }
+  p.section-sub              { font-size: 14px; margin-bottom: 28px; }
 
   /* Hero */
-  .hero-content { padding: 40px 18px 56px; }
-  .hero-text h1 { font-size: clamp(34px, 9vw, 52px); }
-  .hero-text p  { font-size: 16px; }
-  .hero-stats   { gap: 16px; }
-  .hero-stat .num { font-size: 26px; }
+  .hero-content {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 32px 16px 48px;
+    text-align: center;
+  }
+  .hero-visual               { display: none; }
+  .hero-brand                { justify-content: center; flex-direction: column; align-items: center; gap: 12px; margin-bottom: 24px; }
+  .hero-brand-img            { width: 80px; height: 80px; border-radius: 18px; padding: 8px; }
+  .hero-brand-name           { font-size: clamp(24px, 8vw, 34px); text-align: center; }
+  .hero-text .eyebrow        { justify-content: center; font-size: 10px; letter-spacing: .14em; }
+  .hero-text h1              { font-size: clamp(26px, 8.5vw, 38px); margin-bottom: 14px; }
+  .hero-text p               { font-size: 15px; margin-left: auto; margin-right: auto; margin-bottom: 24px; }
+  .hero-actions              { flex-direction: column; align-items: center; gap: 10px; }
+  .hero-actions .btn         { width: 100%; max-width: 280px; justify-content: center; padding: 13px 20px; }
+  .hero-stats                { flex-direction: column; align-items: center; gap: 14px; margin-top: 28px; padding-top: 22px; }
+  .hero-stat                 { text-align: center; }
+  .hero-stat .num            { font-size: 26px; }
+  .hero-stat .desc           { font-size: 12px; }
 
   /* Steps — single column */
-  .steps-grid { grid-template-columns: 1fr; gap: 16px; }
+  .steps-grid                { grid-template-columns: 1fr; gap: 12px; }
+  .step-connector            { display: none; }
+  .step-card                 { padding: 22px 16px; }
+  .step-number               { font-size: 44px; }
+  .step-icon                 { width: 44px; height: 44px; font-size: 20px; }
+  .step-card h3              { font-size: 16px; }
 
-  /* USSD section two-col → single col */
-  .ussd-two-col {
-    grid-template-columns: 1fr !important;
-    gap: 40px !important;
-  }
-  .ussd-demo { max-width: 100%; }
+  /* USSD stacks + shrinks */
+  .ussd-two-col              { grid-template-columns: 1fr !important; gap: 24px !important; }
+  .ussd-demo                 { max-width: 100%; padding: 14px; }
+  .ussd-screen               { padding: 12px; min-height: 160px; }
+  .ussd-text                 { font-size: 11px; line-height: 1.7; }
 
-  /* Financials */
-  .fin-grid  { grid-template-columns: 1fr 1fr; gap: 12px; }
-  .fin-card  { padding: 20px 16px; }
-  .fin-card .amount { font-size: 22px; }
+  /* Roles — single column */
+  .roles-grid                { grid-template-columns: 1fr; gap: 12px; }
+  .role-card                 { padding: 26px 18px; }
+  .role-emoji                { font-size: 32px; margin-bottom: 12px; }
+  .role-card h3              { font-size: 18px; }
 
-  /* Revenue bars */
-  .bar-row   { gap: 10px; }
-  .bar-label { width: 60px; font-size: 12px; }
-  .bar-value { width: 90px; font-size: 12px; }
+  /* Financials — 2-col (fits fine at 320px) */
+  .fin-grid                  { grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 28px; }
+  .fin-card                  { padding: 14px 12px; }
+  .fin-card .year            { font-size: 10px; }
+  .fin-card .amount          { font-size: 17px; }
+  .fin-card .label-fin       { font-size: 10px; }
+  .bar-row                   { gap: 8px; }
+  .bar-label                 { width: 48px; font-size: 11px; }
+  .bar-value                 { width: 76px; font-size: 11px; }
+  .bar-track                 { height: 8px; }
 
-  /* Regulatory */
-  .reg-grid  { grid-template-columns: 1fr; }
+  /* Regulatory — single column */
+  .reg-grid                  { grid-template-columns: 1fr; gap: 10px; }
+  .reg-card                  { padding: 16px 14px; }
+  .reg-card .agency          { font-size: 15px; }
 
-  /* Team */
-  .team-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
-  .team-avatar { width: 64px; height: 64px; font-size: 22px; }
+  /* Team — single column centred */
+  .team-grid                 { grid-template-columns: 1fr; max-width: 240px; margin: 0 auto; gap: 18px; }
+  .team-avatar               { width: 58px; height: 58px; font-size: 20px; }
+  .team-card .role-title     { font-size: 13px; }
+  .team-card .req            { font-size: 11px; }
 
   /* Compare table */
-  .compare-table { font-size: 12px; min-width: 520px; }
+  .compare-table-wrap        { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .compare-table             { min-width: 460px; font-size: 11px; }
   .compare-table td,
-  .compare-table th { padding: 10px 12px; }
+  .compare-table th          { padding: 8px 10px; }
+  .compare-table thead th    { font-size: 11px; }
 
   /* CTA */
-  #cta { padding: 80px 0; }
-  #cta h2 { font-size: clamp(28px, 8vw, 40px); }
-  #cta p  { font-size: 15px; }
-  .cta-actions { flex-direction: column; align-items: center; }
-  .cta-actions .btn { width: 100%; max-width: 300px; justify-content: center; }
-
-  /* Modals */
-  .modal        { padding: 32px 18px 28px; border-radius: 20px; }
-  .modal h3     { font-size: 20px; }
-  .modal-submit { font-size: 14px; padding: 14px; }
-  .modal-overlay { align-items: flex-end; }   /* sheet slides up from bottom on mobile */
-  .modal { border-radius: 24px 24px 0 0; width: 100%; max-width: 100%; }
-
-  /* USSD terminal */
-  .ussd-demo   { padding: 16px; }
-  .ussd-screen { padding: 14px; }
-  .ussd-text   { font-size: 12px; }
+  #cta                       { padding: 60px 0; }
+  #cta h2                    { font-size: clamp(22px, 7.5vw, 32px); }
+  #cta p                     { font-size: 14px; }
+  .cta-actions               { flex-direction: column; align-items: center; gap: 10px; }
+  .cta-actions .btn          { width: 100%; max-width: 280px; justify-content: center; }
 
   /* Footer */
-  .footer-copy { font-size: 12px; }
-}
+  footer                     { padding: 24px 0; }
+  .footer-inner              { flex-direction: column; align-items: center; text-align: center; gap: 10px; }
+  .footer-links              { flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .footer-copy               { font-size: 11px; line-height: 1.6; }
+  .footer-links a            { font-size: 11px; }
 
-/* ─── SMALL PHONES  (≤400px) ─────────────────────── */
-@media (max-width: 400px) {
-
-  .container { padding: 0 14px; }
-
-  /* Hero */
-  .hero-text h1 { font-size: 32px; }
-  .hero-actions { flex-direction: column; }
-  .hero-actions .btn { width: 100%; justify-content: center; }
-  .hero-stats   { flex-direction: column; align-items: center; gap: 12px; }
-
-  /* Financials squeeze to 1-col */
-  .fin-grid { grid-template-columns: 1fr; }
-
-  /* Team squeeze to 1-col */
-  .team-grid { grid-template-columns: 1fr; max-width: 260px; margin: 0 auto; }
-
-  /* Nav */
-  nav { padding: 0 14px; }
-
-  /* Steps */
-  .step-card { padding: 28px 20px; }
+  /* Modal — full-width bottom sheet */
+  .modal-overlay             { align-items: flex-end; }
+  .modal                     { padding: 26px 16px 22px; border-radius: 20px 20px 0 0; width: 100%; max-width: 100%; }
+  .modal h3                  { font-size: 18px; }
+  .modal p.sub               { font-size: 13px; margin-bottom: 18px; }
+  .modal-close               { top: 14px; right: 14px; font-size: 20px; }
+  .form-group                { margin-bottom: 12px; }
+  .form-group label          { font-size: 12px; }
+  .form-group input,
+  .form-group select         { padding: 10px 12px; font-size: 13px; }
+  .price-preview             { padding: 12px; font-size: 13px; }
+  .modal-submit              { font-size: 14px; padding: 13px; }
+  .success-msg .checkmark    { font-size: 44px; }
+  .success-msg h4            { font-size: 18px; }
+  .success-msg p             { font-size: 13px; }
 }
