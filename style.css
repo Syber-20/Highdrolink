@@ -108,13 +108,14 @@ nav.scrolled { box-shadow: 0 2px 24px rgba(0,0,0,.25); }
   font-size: 20px;
   color: var(--white);
   text-decoration: none;
-  display: flex; align-items: center; gap: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
-.nav-logo .drop {
-  width: 28px; height: 28px;
-  background: var(--aqua);
-  border-radius: 50% 50% 50% 0;
-  transform: rotate(-45deg);
+.nav-logo img {
+  height: 36px;
+  width: auto;
+  border-radius: 4px;
 }
 
 .nav-links {
