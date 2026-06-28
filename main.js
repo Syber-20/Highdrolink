@@ -7,7 +7,47 @@
 window.addEventListener('scroll', () => {
   document.getElementById('main-nav')
     .classList.toggle('scrolled', window.scrollY > 40);
+
+  // Close drawer when user scrolls (they picked a section)
+  if (drawerOpen) closeDrawer();
 });
+
+/* ─── MOBILE NAV DRAWER ──────────────────────────────────────── */
+let drawerOpen = false;
+
+function toggleDrawer() {
+  drawerOpen ? closeDrawer() : openDrawer();
+}
+
+function openDrawer() {
+  drawerOpen = true;
+  document.getElementById('nav-drawer').classList.add('open');
+  document.getElementById('hamburger').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeDrawer() {
+  drawerOpen = false;
+  document.getElementById('nav-drawer').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+// Close drawer when tapping outside it
+document.addEventListener('click', (e) => {
+  if (!drawerOpen) return;
+  const drawer = document.getElementById('nav-drawer');
+  const burger = document.getElementById('hamburger');
+  if (!drawer.contains(e.target) && !burger.contains(e.target)) closeDrawer();
+});
+
+// Close drawer on Escape key
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeDrawer();
+});
+
+window.toggleDrawer = toggleDrawer;
+window.closeDrawer  = closeDrawer;
 
 /* ─── SCROLL-TRIGGERED FADE-IN ───────────────────────────────── */
 const fadeObserver = new IntersectionObserver((entries) => {

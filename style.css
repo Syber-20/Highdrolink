@@ -919,27 +919,227 @@ footer { background: #060F1A; padding: 40px 0; }
 }
 .fade-up.visible { opacity: 1; transform: translateY(0); }
 
-/* ─── RESPONSIVE ─────────────────────────────────── */
-@media (max-width: 900px) {
-  .hero-content  { grid-template-columns: 1fr; gap: 48px; }
-  .hero-visual   { display: none; }
-  .steps-grid    { grid-template-columns: 1fr; }
-  .step-connector { display: none; }
-  .roles-grid    { grid-template-columns: 1fr; }
-  .fin-grid      { grid-template-columns: repeat(2, 1fr); }
-  .reg-grid      { grid-template-columns: 1fr 1fr; }
-  .team-grid     { grid-template-columns: 1fr 1fr; }
-  nav            { padding: 0 20px; }
-  .nav-links     { display: none; }
-  .hamburger     { display: flex; }
+/* ═══════════════════════════════════════════════════
+   RESPONSIVE  —  tablet (≤900px)  →  mobile (≤600px)
+                  →  small (≤400px)
+   ═══════════════════════════════════════════════════ */
+
+/* ─── MOBILE NAV DRAWER ──────────────────────────── */
+/* The drawer slides down from the nav bar           */
+.nav-drawer {
+  position: fixed;
+  top: 68px; left: 0; right: 0;
+  background: rgba(10,37,64,.98);
+  backdrop-filter: blur(16px);
+  padding: 24px 28px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 99;
+  transform: translateY(-110%);
+  opacity: 0;
+  transition: transform .35s cubic-bezier(.22,1,.36,1), opacity .25s;
+  pointer-events: none;
+  border-bottom: 1px solid rgba(0,180,216,.12);
+}
+.nav-drawer.open {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+.nav-drawer a {
+  color: rgba(255,255,255,.75);
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: 500;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  transition: color .2s;
+}
+.nav-drawer a:last-child { border-bottom: none; }
+.nav-drawer a:hover { color: var(--aqua); }
+.nav-drawer .drawer-cta {
+  margin-top: 16px;
+  background: var(--aqua);
+  color: var(--blue-deep);
+  text-align: center;
+  padding: 14px;
+  border-radius: 50px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  border: none;
+  border-bottom: none;
 }
 
+/* Hamburger animation when open */
+.hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg);  }
+.hamburger.active span:nth-child(2) { opacity: 0; transform: scaleX(0);          }
+.hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ─── TABLET  (≤900px) ───────────────────────────── */
+@media (max-width: 900px) {
+
+  /* Nav */
+  nav           { padding: 0 20px; }
+  .nav-links    { display: none; }           /* replaced by drawer  */
+  .nav-cta      { display: none; }           /* shown inside drawer */
+  .hamburger    { display: flex; }
+
+  /* Sections */
+  .section      { padding: 80px 0; }
+
+  /* Hero */
+  .hero-content {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 48px 24px 64px;
+    text-align: center;
+  }
+  .hero-visual  { display: none; }           /* phone mockup hidden on tablet */
+
+  .hero-text .eyebrow {
+    justify-content: center;
+  }
+  .hero-text p  { margin-left: auto; margin-right: auto; }
+  .hero-actions { justify-content: center; }
+
+  .hero-stats {
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+    padding-top: 32px;
+  }
+  .hero-stat    { text-align: center; }
+
+  /* Steps */
+  .steps-grid   { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .step-connector { display: none; }
+
+  /* USSD two-col collapses */
+  .ussd-demo    { max-width: 100%; }
+
+  /* Roles */
+  .roles-grid   { grid-template-columns: 1fr; gap: 20px; }
+
+  /* Financials */
+  .fin-grid     { grid-template-columns: repeat(2, 1fr); }
+
+  /* Regulatory */
+  .reg-grid     { grid-template-columns: 1fr 1fr; }
+
+  /* Team */
+  .team-grid    { grid-template-columns: 1fr 1fr; gap: 20px; }
+
+  /* Advisory band */
+  .advisory-band { flex-direction: column; gap: 16px; }
+
+  /* Compare table — allow horizontal scroll */
+  .compare-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .compare-table      { min-width: 600px; }
+
+  /* Footer */
+  .footer-inner { flex-direction: column; align-items: center; text-align: center; }
+  .footer-links { flex-wrap: wrap; justify-content: center; }
+
+  /* Modal */
+  .modal { padding: 36px 24px; }
+}
+
+/* ─── MOBILE  (≤600px) ───────────────────────────── */
 @media (max-width: 600px) {
-  .section        { padding: 64px 0; }
-  .fin-grid       { grid-template-columns: 1fr 1fr; }
-  .reg-grid       { grid-template-columns: 1fr; }
-  .team-grid      { grid-template-columns: 1fr 1fr; }
-  .compare-table  { font-size: 12px; }
+
+  /* Global */
+  .section { padding: 64px 0; }
+  .container { padding: 0 18px; }
+
+  /* Typography scale-down */
+  h2.section-title { font-size: clamp(26px, 7vw, 36px); }
+  p.section-sub    { font-size: 15px; margin-bottom: 40px; }
+
+  /* Hero */
+  .hero-content { padding: 40px 18px 56px; }
+  .hero-text h1 { font-size: clamp(34px, 9vw, 52px); }
+  .hero-text p  { font-size: 16px; }
+  .hero-stats   { gap: 16px; }
+  .hero-stat .num { font-size: 26px; }
+
+  /* Steps — single column */
+  .steps-grid { grid-template-columns: 1fr; gap: 16px; }
+
+  /* USSD section two-col → single col */
+  .ussd-two-col {
+    grid-template-columns: 1fr !important;
+    gap: 40px !important;
+  }
+  .ussd-demo { max-width: 100%; }
+
+  /* Financials */
+  .fin-grid  { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .fin-card  { padding: 20px 16px; }
+  .fin-card .amount { font-size: 22px; }
+
+  /* Revenue bars */
+  .bar-row   { gap: 10px; }
+  .bar-label { width: 60px; font-size: 12px; }
+  .bar-value { width: 90px; font-size: 12px; }
+
+  /* Regulatory */
+  .reg-grid  { grid-template-columns: 1fr; }
+
+  /* Team */
+  .team-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .team-avatar { width: 64px; height: 64px; font-size: 22px; }
+
+  /* Compare table */
+  .compare-table { font-size: 12px; min-width: 520px; }
   .compare-table td,
   .compare-table th { padding: 10px 12px; }
+
+  /* CTA */
+  #cta { padding: 80px 0; }
+  #cta h2 { font-size: clamp(28px, 8vw, 40px); }
+  #cta p  { font-size: 15px; }
+  .cta-actions { flex-direction: column; align-items: center; }
+  .cta-actions .btn { width: 100%; max-width: 300px; justify-content: center; }
+
+  /* Modals */
+  .modal        { padding: 32px 18px 28px; border-radius: 20px; }
+  .modal h3     { font-size: 20px; }
+  .modal-submit { font-size: 14px; padding: 14px; }
+  .modal-overlay { align-items: flex-end; }   /* sheet slides up from bottom on mobile */
+  .modal { border-radius: 24px 24px 0 0; width: 100%; max-width: 100%; }
+
+  /* USSD terminal */
+  .ussd-demo   { padding: 16px; }
+  .ussd-screen { padding: 14px; }
+  .ussd-text   { font-size: 12px; }
+
+  /* Footer */
+  .footer-copy { font-size: 12px; }
+}
+
+/* ─── SMALL PHONES  (≤400px) ─────────────────────── */
+@media (max-width: 400px) {
+
+  .container { padding: 0 14px; }
+
+  /* Hero */
+  .hero-text h1 { font-size: 32px; }
+  .hero-actions { flex-direction: column; }
+  .hero-actions .btn { width: 100%; justify-content: center; }
+  .hero-stats   { flex-direction: column; align-items: center; gap: 12px; }
+
+  /* Financials squeeze to 1-col */
+  .fin-grid { grid-template-columns: 1fr; }
+
+  /* Team squeeze to 1-col */
+  .team-grid { grid-template-columns: 1fr; max-width: 260px; margin: 0 auto; }
+
+  /* Nav */
+  nav { padding: 0 14px; }
+
+  /* Steps */
+  .step-card { padding: 28px 20px; }
 }

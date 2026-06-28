@@ -25,10 +25,20 @@
     <li><a href="#regulatory">Compliance</a></li>
   </ul>
   <a href="#" class="btn btn-primary nav-cta" onclick="openModal(); return false;">Order Water</a>
-  <div class="hamburger" id="hamburger">
+  <div class="hamburger" id="hamburger" onclick="toggleDrawer()">
     <span></span><span></span><span></span>
   </div>
 </nav>
+
+<!-- Mobile nav drawer -->
+<div class="nav-drawer" id="nav-drawer">
+  <a href="#how"        onclick="closeDrawer()">How It Works</a>
+  <a href="#roles"      onclick="closeDrawer()">For You</a>
+  <a href="#compare"    onclick="closeDrawer()">Why Us</a>
+  <a href="#financials" onclick="closeDrawer()">Impact</a>
+  <a href="#regulatory" onclick="closeDrawer()">Compliance</a>
+  <a href="#" class="drawer-cta" onclick="closeDrawer(); openModal(); return false;">Order Water Now</a>
+</div>
 
 <!-- ─── HERO ─── -->
 <section id="hero">
@@ -170,7 +180,7 @@
 <!-- ─── USSD DEMO ─── -->
 <section class="section section--alt">
   <div class="container">
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;">
+    <div class="ussd-two-col" style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;">
       <div class="fade-up">
         <span class="label" style="color:var(--blue-mid)">Offline Access</span>
         <h2 class="section-title">Works on <em style="font-style:normal;color:var(--aqua)">any</em> phone.</h2>
@@ -262,7 +272,7 @@ Enter choice:</div>
     <h2 class="section-title">Why not the old way?</h2>
     <p class="section-sub">HydroLink outperforms every existing alternative on the metrics that matter most during a water crisis.</p>
 
-    <div class="fade-up" style="overflow-x:auto">
+    <div class="fade-up compare-table-wrap">
       <table class="compare-table">
         <thead>
           <tr>
