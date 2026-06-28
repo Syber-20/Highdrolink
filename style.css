@@ -108,13 +108,14 @@ nav.scrolled { box-shadow: 0 2px 24px rgba(0,0,0,.25); }
   font-size: 20px;
   color: var(--white);
   text-decoration: none;
-  display: flex; align-items: center; gap: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
-.nav-logo .drop {
-  width: 28px; height: 28px;
-  background: var(--aqua);
-  border-radius: 50% 50% 50% 0;
-  transform: rotate(-45deg);
+.nav-logo img {
+  height: 36px;
+  width: auto;
+  border-radius: 4px;
 }
 
 .nav-links {
@@ -867,6 +868,13 @@ footer { background: #060F1A; padding: 40px 0; }
 .success-msg p { font-size: 14px; color: var(--text-muted); }
 
 /* ─── USSD DEMO ──────────────────────────────────── */
+.ussd-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
 .ussd-demo {
   background: #111;
   border-radius: var(--radius-md);
@@ -1018,6 +1026,7 @@ footer { background: #060F1A; padding: 40px 0; }
   .step-connector { display: none; }
 
   /* USSD two-col collapses */
+  .ussd-two-col { grid-template-columns: 1fr; gap: 40px; }
   .ussd-demo    { max-width: 100%; }
 
   /* Roles */
@@ -1068,12 +1077,7 @@ footer { background: #060F1A; padding: 40px 0; }
   /* Steps — single column */
   .steps-grid { grid-template-columns: 1fr; gap: 16px; }
 
-  /* USSD section two-col → single col */
-  .ussd-two-col {
-    grid-template-columns: 1fr !important;
-    gap: 40px !important;
-  }
-  .ussd-demo { max-width: 100%; }
+  /* USSD section two-col inherited from 900px */
 
   /* Financials */
   .fin-grid  { grid-template-columns: 1fr 1fr; gap: 12px; }
