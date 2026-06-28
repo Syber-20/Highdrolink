@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HydroLink Ghana — Water When You Need It</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav id="main-nav">
+  <a href="#" class="nav-logo">
+    <div class="drop"></div>
+    HydroLink
+  </a>
+  <ul class="nav-links">
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#roles">For You</a></li>
+    <li><a href="#compare">Why Us</a></li>
+    <li><a href="#financials">Impact</a></li>
+    <li><a href="#regulatory">Compliance</a></li>
+  </ul>
+  <a href="#" class="btn btn-primary nav-cta" onclick="openModal(); return false;">Order Water</a>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <div class="water-bg">
+    <div class="ripple"></div>
+    <div class="ripple"></div>
+    <div class="ripple"></div>
+    <div class="ripple"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="eyebrow">Greater Accra &amp; Ashanti — Ghana</div>
+      <h1>Water<br>when the<br>tap runs <em>dry.</em></h1>
+      <p>HydroLink is a peer-to-peer water marketplace connecting households and businesses to verified local suppliers during GWCL rationing cycles — delivered in under 45 minutes.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn btn-primary" onclick="openModal(); return false;">Order Now</a>
+        <a href="#how" class="btn btn-outline">See How It Works</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="num">45<span>min</span></div>
+          <div class="desc">Avg. delivery time</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">3<span>km</span></div>
+          <div class="desc">Hyper-local radius</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">1.5<span>M+</span></div>
+          <div class="desc">Target households</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="app-header">
+            <div class="app-header-title">💧 HydroLink</div>
+            <div class="app-avatar"></div>
+          </div>
+          <div class="app-map-area">
+            <div class="map-label">📍 Madina, Accra</div>
+            <div class="map-dot pulse"></div>
+            <div class="map-dot sm a"></div>
+            <div class="map-dot sm b"></div>
+            <div class="map-dot sm c"></div>
+          </div>
+          <div class="app-body">
+            <div class="app-section-label">Verified suppliers nearby</div>
+            <div class="vendor-card">
+              <div class="vendor-icon blue">💧</div>
+              <div class="vendor-info">
+                <div class="vendor-name">Ama's Borehole — Adenta</div>
+                <div class="vendor-dist">1.2 km away · 500 gal available</div>
+                <div class="badge-pure">✦ Verified Pure</div>
+              </div>
+              <div class="vendor-price">GHS 6</div>
+            </div>
+            <div class="vendor-card">
+              <div class="vendor-icon green">🏠</div>
+              <div class="vendor-info">
+                <div class="vendor-name">Kofi's Polytank — Dome</div>
+                <div class="vendor-dist">2.4 km away · 300 gal available</div>
+                <div class="badge-pure">✦ Verified Pure</div>
+              </div>
+              <div class="vendor-price">GHS 6</div>
+            </div>
+            <button class="app-order-btn">
+              🛒 Order — Escrow Secured
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="hero-badge">
+        <span class="num">✓</span>
+        Escrow locked
+      </div>
+      <div class="hero-badge-2">
+        📡 USSD: *XXX#<br>Works on any phone
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── HOW IT WORKS ─── -->
+<section id="how" class="section">
+  <div class="container">
+    <span class="label">The Process</span>
+    <h2 class="section-title">Six steps, water at your door.</h2>
+    <p class="section-sub">Our automated system handles matching, payment, and delivery so you never have to negotiate in a crisis.</p>
+
+    <div class="steps-grid">
+      <div class="step-card fade-up">
+        <div class="step-number">1</div>
+        <div class="step-icon">📱</div>
+        <h3>Place an Order</h3>
+        <p>Open the app or dial <strong>*XXX#</strong> on any phone. Enter your location and how many gallons you need — as low as 50 gallons.</p>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-card fade-up" style="transition-delay:.1s">
+        <div class="step-number">2</div>
+        <div class="step-icon">📍</div>
+        <h3>Instant Matching</h3>
+        <p>Our engine scans verified suppliers within 3 km and surfaces available stock with transparent per-gallon pricing in seconds.</p>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-card fade-up" style="transition-delay:.2s">
+        <div class="step-number">3</div>
+        <div class="step-icon">🔒</div>
+        <h3>Escrow Lock</h3>
+        <p>Pay via MTN MoMo, Telecel Cash, or AT Money. Funds are held in our secure escrow wallet — released only after confirmed delivery.</p>
+      </div>
+      <div class="step-card fade-up" style="transition-delay:.3s">
+        <div class="step-number">4</div>
+        <div class="step-icon">🛺</div>
+        <h3>Tricycle Dispatch</h3>
+        <p>The nearest available Aboboyaa operator is assigned with turn-by-turn routing to your chosen vendor, navigating even narrow lanes.</p>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-card fade-up" style="transition-delay:.4s">
+        <div class="step-number">5</div>
+        <div class="step-icon">🔍</div>
+        <h3>Source Scan</h3>
+        <p>The courier scans the QR code on the verified tank, confirming pickup from a certified, quality-tested source.</p>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step-card fade-up" style="transition-delay:.5s">
+        <div class="step-number">6</div>
+        <div class="step-icon">✅</div>
+        <h3>Delivery &amp; Payout</h3>
+        <p>You scan the delivery QR code, confirming receipt. Escrow releases automatically — split between vendor and courier, less our 15% commission.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── USSD DEMO ─── -->
+<section class="section section--alt">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;">
+      <div class="fade-up">
+        <span class="label" style="color:var(--blue-mid)">Offline Access</span>
+        <h2 class="section-title">Works on <em style="font-style:normal;color:var(--aqua)">any</em> phone.</h2>
+        <p style="font-size:17px;line-height:1.7;color:var(--text-muted);margin-bottom:28px;">
+          No smartphone? No data? No problem. Dial <strong>*XXX#</strong> on any basic mobile to access HydroLink's full ordering system over USSD — no internet required.
+        </p>
+        <p style="font-size:14px;color:var(--text-muted);line-height:1.65;">
+          This means households in peri-urban corridors without stable internet access can still order water, receive delivery status updates via SMS, and complete mobile money payments — all without a smartphone.
+        </p>
+      </div>
+      <div class="fade-up" style="transition-delay:.15s">
+        <div class="ussd-demo">
+          <div style="color:#555;font-size:11px;margin-bottom:12px;font-family:sans-serif;">📱 Simulated USSD Terminal — *XXX#</div>
+          <div class="ussd-screen">
+            <div class="ussd-text" id="ussd-text">Welcome to HydroLink Ghana
+Water delivered to your door.
+
+1. Order Water
+2. Track My Order
+3. Become a Supplier
+4. Help / Contact Us
+
+Enter choice:</div>
+          </div>
+          <div class="ussd-input-row">
+            <input class="ussd-input" id="ussd-input" placeholder="e.g. 1" maxlength="3"/>
+            <button class="ussd-btn" onclick="handleUSSD()">SEND</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ROLES ─── -->
+<section id="roles" class="section section--dark">
+  <div class="container">
+    <span class="label label--light">Who It's For</span>
+    <h2 class="section-title" style="color:white">Three sides of one network.</h2>
+    <p class="section-sub" style="color:rgba(255,255,255,.55)">HydroLink creates value for every participant — buyers get water, sellers earn income, couriers get jobs.</p>
+
+    <div class="roles-grid">
+      <div class="role-card buyers fade-up">
+        <span class="role-emoji">🏘️</span>
+        <h3>Buyers</h3>
+        <span class="role-tag">Households &amp; Businesses</span>
+        <p>Low-to-middle-income households and water-dependent SMEs — salons, bakeries, clinics, car washes — who need reliable water during GWCL rationing cycles.</p>
+        <ul class="role-perks">
+          <li>Micro-volumes from 50 gallons — buy only what you need</li>
+          <li>Transparent per-gallon pricing, no surprise fees</li>
+          <li>Delivery to your door in under 45 minutes</li>
+          <li>Full escrow protection — pay only on successful delivery</li>
+        </ul>
+      </div>
+
+      <div class="role-card sellers fade-up" style="transition-delay:.1s">
+        <span class="role-emoji">💰</span>
+        <h3>Suppliers</h3>
+        <span class="role-tag">Polytank Owners &amp; Borehole Operators</span>
+        <p>Residential poly-tank owners with surplus storage (2,000–5,000 gal) and private borehole operators looking to monetize excess water capacity.</p>
+        <ul class="role-perks">
+          <li>Turn idle storage into passive income</li>
+          <li>Activate and deactivate availability instantly via app</li>
+          <li>Automatic mobile money payouts after each delivery</li>
+          <li>GSA-certified quality badge boosts buyer trust</li>
+        </ul>
+      </div>
+
+      <div class="role-card couriers fade-up" style="transition-delay:.2s">
+        <span class="role-emoji">🛺</span>
+        <h3>Couriers</h3>
+        <span class="role-tag">Aboboyaa Tricycle Operators</span>
+        <p>Independent motorized tricycle operators retrofitted with food-grade 250-gallon tanks — the last-mile heroes who navigate narrow lanes traditional tankers can't.</p>
+        <ul class="role-perks">
+          <li>Higher daily job volumes via algorithmic dispatch</li>
+          <li>Optimized turn-by-turn routing via the driver app</li>
+          <li>Predictable digital payouts — no cash collection</li>
+          <li>Equipment subsidies for pioneer courier fleet of 80+</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── COMPARISON ─── -->
+<section id="compare" class="section">
+  <div class="container">
+    <span class="label">Competitive Edge</span>
+    <h2 class="section-title">Why not the old way?</h2>
+    <p class="section-sub">HydroLink outperforms every existing alternative on the metrics that matter most during a water crisis.</p>
+
+    <div class="fade-up" style="overflow-x:auto">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>Traditional Tankers</th>
+            <th>Sachet Wholesalers</th>
+            <th class="hl">✦ HydroLink Ghana</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Minimum Order</td>
+            <td>Full 3,000-gallon tanker only</td>
+            <td>Fixed bundle sizes</td>
+            <td class="hl">50–500 gal flexible micro-orders</td>
+          </tr>
+          <tr>
+            <td>Delivery Speed</td>
+            <td>12–48 hours</td>
+            <td>2–6 hours</td>
+            <td class="hl"><span class="check">✓</span> Under 45 minutes</td>
+          </tr>
+          <tr>
+            <td>Lane Access</td>
+            <td><span class="cross">✗</span> Blocked by narrow roads</td>
+            <td>Limited by pusher endurance</td>
+            <td class="hl"><span class="check">✓</span> Agile tricycles, any lane</td>
+          </tr>
+          <tr>
+            <td>Pricing Transparency</td>
+            <td><span class="cross">✗</span> Opaque, gouged in crisis</td>
+            <td>Fixed but expensive at scale</td>
+            <td class="hl"><span class="check">✓</span> Per-gallon + per-km algorithm</td>
+          </tr>
+          <tr>
+            <td>Quality Control</td>
+            <td><span class="cross">✗</span> None — no tank hygiene proof</td>
+            <td>FDA certified, plastic waste</td>
+            <td class="hl"><span class="check">✓</span> GSA lab test + star ratings</td>
+          </tr>
+          <tr>
+            <td>Payment Method</td>
+            <td>Cash on delivery, ad-hoc</td>
+            <td>Cash or MoMo at point of sale</td>
+            <td class="hl"><span class="check">✓</span> Mobile money escrow, automatic</td>
+          </tr>
+          <tr>
+            <td>No-Smartphone Access</td>
+            <td><span class="cross">✗</span> Phone call only</td>
+            <td><span class="cross">✗</span> Walk-in only</td>
+            <td class="hl"><span class="check">✓</span> USSD *XXX# on any phone</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FINANCIALS ─── -->
+<section id="financials" class="section section--dark">
+  <div class="container">
+    <span class="label label--light">Financial Model</span>
+    <h2 class="section-title" style="color:white">Built to scale.</h2>
+    <p class="section-sub" style="color:rgba(255,255,255,.5)">Asset-light model. 15% commission. Break-even at Month 11. 42% IRR over 36 months.</p>
+
+    <div class="fin-grid">
+      <div class="fin-card fade-up">
+        <span class="year">Seed Capital</span>
+        <div class="amount">GHS 350K</div>
+        <div class="label-fin">Co-founder equity — zero debt</div>
+      </div>
+      <div class="fin-card fade-up" style="transition-delay:.1s">
+        <span class="year">Year 1 Net Profit</span>
+        <div class="amount neg">–GHS 8,500</div>
+        <div class="label-fin">30,000 orders · Break-even Month 11</div>
+      </div>
+      <div class="fin-card fade-up" style="transition-delay:.2s">
+        <span class="year">Year 2 Net Profit</span>
+        <div class="amount pos">GHS 153,375</div>
+        <div class="label-fin">90,000 orders · Post-tax surplus</div>
+      </div>
+      <div class="fin-card fade-up" style="transition-delay:.3s">
+        <span class="year">Year 3 Net Profit</span>
+        <div class="amount pos">GHS 459,750</div>
+        <div class="label-fin">180,000 orders · 42% IRR</div>
+      </div>
+    </div>
+
+    <div class="fin-bar-section fade-up">
+      <p style="font-size:13px;color:rgba(255,255,255,.4);margin-bottom:20px;text-transform:uppercase;letter-spacing:.1em;font-weight:600;">Revenue Growth (GHS)</p>
+      <div class="bar-row">
+        <div class="bar-label">Year 1</div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:17%;background:linear-gradient(to right,var(--aqua-light),var(--aqua));"></div>
+        </div>
+        <div class="bar-value">GHS 180,000</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Year 2</div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:50%;background:linear-gradient(to right,var(--aqua-light),var(--aqua));"></div>
+        </div>
+        <div class="bar-value">GHS 540,000</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Year 3</div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:100%;background:linear-gradient(to right,var(--success),var(--aqua));"></div>
+        </div>
+        <div class="bar-value">GHS 1,080,000</div>
+      </div>
+      <p class="progress-note">15% flat commission per transaction · Variable costs: 2.5% MoMo fees + SMS/API at GHS 0.55/order</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── REGULATORY ─── -->
+<section id="regulatory" class="section">
+  <div class="container">
+    <span class="label">Compliance</span>
+    <h2 class="section-title">Licensed. Certified. Trusted.</h2>
+    <p class="section-sub">HydroLink is built within Ghana's full regulatory framework — from telecoms licensing to water safety and data privacy.</p>
+
+    <div class="reg-grid">
+      <div class="reg-card fade-up">
+        <div class="agency">NCA</div>
+        <div class="agency-full">National Communications Authority</div>
+        <p>Value-Added Service (VAS) license for operating commercial USSD shortcodes (*XXX#) across all active Ghanaian telecom networks.</p>
+      </div>
+      <div class="reg-card fade-up" style="transition-delay:.08s">
+        <div class="agency">PURC</div>
+        <div class="agency-full">Public Utilities Regulatory Commission</div>
+        <p>Pricing algorithms aligned with consumer protection guidelines to prevent predatory rate-gouging during acute water shortage periods.</p>
+      </div>
+      <div class="reg-card fade-up" style="transition-delay:.16s">
+        <div class="agency">GSA</div>
+        <div class="agency-full">Ghana Standards Authority</div>
+        <p>Mandatory biannual lab testing for heavy metals and biological pathogens for all high-volume borehole partners on the platform.</p>
+      </div>
+      <div class="reg-card fade-up" style="transition-delay:.24s">
+        <div class="agency">FDA</div>
+        <div class="agency-full">Food &amp; Drugs Authority</div>
+        <p>Domestic water hygiene parameter validation across all certified supplier nodes listed on the HydroLink marketplace.</p>
+      </div>
+      <div class="reg-card fade-up" style="transition-delay:.32s">
+        <div class="agency">WRC</div>
+        <div class="agency-full">Water Resources Commission</div>
+        <p>All private borehole partners must hold active commercial groundwater abstraction permits before listing on the platform.</p>
+      </div>
+      <div class="reg-card fade-up" style="transition-delay:.4s">
+        <div class="agency">DPC</div>
+        <div class="agency-full">Data Protection Commission</div>
+        <p>Full compliance with Ghana Data Protection Act 2012 (Act 843) — protecting consumer geolocation and mobile money transaction data.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TEAM ─── -->
+<section class="section section--alt">
+  <div class="container">
+    <span class="label" style="color:var(--blue-mid)">Leadership</span>
+    <h2 class="section-title">The core team.</h2>
+    <p class="section-sub">A flat, functional structure designed to move fast while maintaining operational rigour.</p>
+
+    <div class="team-grid">
+      <div class="team-card fade-up">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#0A2540,#1A4D7C)">👔</div>
+        <div class="role-title">Chief Executive Officer</div>
+        <div class="req">Strategy, regulatory partnerships &amp; equity financing. 5+ yrs in tech/logistics startups across Sub-Saharan Africa.</div>
+      </div>
+      <div class="team-card fade-up" style="transition-delay:.1s">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#0d3a5c,#0e5980)">💻</div>
+        <div class="role-title">Chief Technology Officer</div>
+        <div class="req">Full-stack architecture, AWS DevOps, geospatial API performance &amp; USSD gateway management.</div>
+      </div>
+      <div class="team-card fade-up" style="transition-delay:.2s">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#062a3a,#0a4d6e)">🚚</div>
+        <div class="role-title">Head of Operations</div>
+        <div class="req">Vendor onboarding, tricycle fleet coordination, field logistics and hyper-local route efficiency.</div>
+      </div>
+      <div class="team-card fade-up" style="transition-delay:.3s">
+        <div class="team-avatar" style="background:linear-gradient(135deg,#1a2a00,#2a4a10)">📊</div>
+        <div class="role-title">Head of Finance</div>
+        <div class="req">ICAG/ACCA chartered. Mobile money escrow reconciliation, GRA tax filings and monthly financial statements.</div>
+      </div>
+    </div>
+
+    <div style="margin-top:48px;background:white;border:1px solid rgba(0,180,216,.12);border-radius:var(--radius-md);padding:28px 32px;display:flex;gap:32px;align-items:center;flex-wrap:wrap;" class="fade-up">
+      <div>
+        <div style="font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--aqua);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;">Advisory Board</div>
+        <div style="font-size:15px;font-weight:600;color:var(--blue-deep)">Board established within 12 months of incorporation</div>
+      </div>
+      <div style="flex:1;font-size:14px;color:var(--text-muted);line-height:1.6;">Two independent advisors: a senior PURC regulatory specialist for tariff compliance, and a veteran Ghanaian tech entrepreneur for platform scaling guidance.</div>
+      <div style="text-align:right;">
+        <div style="font-family:var(--font-display);font-size:24px;font-weight:800;color:var(--blue-deep)">15%</div>
+        <div style="font-size:12px;color:var(--text-muted)">ESOP equity block reserved</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA ─── -->
+<section id="cta">
+  <div class="container">
+    <span class="label label--light" style="display:block;text-align:center;margin-bottom:20px">Get Started</span>
+    <h2>No tap? No problem.</h2>
+    <p>Join the waitlist for pilot launch in Adenta, Madina, Dome, Ashaley Botwe &amp; East Legon.</p>
+    <div class="cta-actions">
+      <a href="#" class="btn btn-primary" onclick="openModal(); return false;">Order Water Now</a>
+      <a href="#" class="btn btn-outline" onclick="openSupplierModal(); return false;">Register as Supplier</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-copy">© 2026 HydroLink Ghana. All rights reserved. Academic Business Plan — Entrepreneurship &amp; Business Development.</div>
+      <div class="footer-links">
+        <a href="#">Privacy (Act 843)</a>
+        <a href="#">Contact</a>
+        <a href="#">Dial *XXX#</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── ORDER MODAL ─── -->
+<div class="modal-overlay" id="order-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div id="order-form-content">
+      <h3>💧 Order Water</h3>
+      <p class="sub">Select volume and location. Payment via mobile money — secured in escrow until delivery.</p>
+
+      <div class="form-group">
+        <label>Your Location / Area</label>
+        <select id="area-select" onchange="updatePrice()">
+          <option value="">Select your sub-metro…</option>
+          <option value="adenta">Adenta</option>
+          <option value="madina">Madina</option>
+          <option value="dome">Dome</option>
+          <option value="ashaley">Ashaley Botwe</option>
+          <option value="eastlegon">East Legon</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Volume Required</label>
+        <select id="volume-select" onchange="updatePrice()">
+          <option value="50">50 gallons</option>
+          <option value="100" selected>100 gallons</option>
+          <option value="150">150 gallons</option>
+          <option value="200">200 gallons</option>
+          <option value="300">300 gallons</option>
+          <option value="500">500 gallons</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Mobile Money Number</label>
+        <input type="tel" id="momo-number" placeholder="024 XXX XXXX" />
+      </div>
+
+      <div class="price-preview">
+        <div class="price-row"><span>Water cost</span><span id="water-cost">GHS 0.00</span></div>
+        <div class="price-row"><span>Logistics tariff</span><span id="logistics-cost">GHS 0.00</span></div>
+        <div class="price-row"><span>Platform (15%)</span><span id="platform-fee">GHS 0.00</span></div>
+        <div class="price-row total"><span>Total (Escrow)</span><span id="total-cost">—</span></div>
+      </div>
+
+      <button class="modal-submit" onclick="submitOrder()">🔒 Lock Escrow &amp; Confirm Order</button>
+    </div>
+    <div class="success-msg" id="order-success">
+      <div class="checkmark">✅</div>
+      <h4>Order Confirmed!</h4>
+      <p>Escrow locked via MoMo. Your nearest verified supplier has been matched. A tricycle courier is on the way — expected arrival in <strong>under 45 minutes</strong>.</p>
+      <p style="margin-top:12px">You'll receive an SMS confirmation and tracking link shortly.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ─── SUPPLIER MODAL ─── -->
+<div class="modal-overlay" id="supplier-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeSupplierModal()">×</button>
+    <div id="supplier-form-content">
+      <h3>🏠 Register as a Supplier</h3>
+      <p class="sub">List your polytank or borehole and start earning passive income during rationing cycles.</p>
+
+      <div class="form-group">
+        <label>Supplier Type</label>
+        <select>
+          <option>Residential Polytank (2,000–5,000 gal)</option>
+          <option>Private Borehole</option>
+          <option>Commercial Borehole</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Location / Community</label>
+        <input type="text" placeholder="e.g. Adenta Estate, Block C" />
+      </div>
+      <div class="form-group">
+        <label>Estimated Available Capacity (gallons)</label>
+        <input type="number" placeholder="e.g. 2000" />
+      </div>
+      <div class="form-group">
+        <label>Mobile Money Number</label>
+        <input type="tel" placeholder="024 XXX XXXX" />
+      </div>
+      <div style="background:rgba(6,214,160,.08);border:1px solid rgba(6,214,160,.2);border-radius:8px;padding:12px 16px;font-size:13px;color:#0a3a2a;margin-bottom:20px;line-height:1.6;">
+        <strong>📋 What happens next:</strong> A HydroLink field agent will contact you within 24 hours for a physical tank inspection and water lab clearance — required before your listing goes live.
+      </div>
+      <button class="modal-submit" onclick="submitSupplier()">Submit Registration</button>
+    </div>
+    <div class="success-msg" id="supplier-success">
+      <div class="checkmark">📋</div>
+      <h4>Registered!</h4>
+      <p>Your application is under review. A HydroLink field agent will contact you within <strong>24 hours</strong> to schedule the physical inspection and water lab clearance.</p>
+    </div>
+  </div>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>
